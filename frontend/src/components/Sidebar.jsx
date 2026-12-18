@@ -1,14 +1,28 @@
 function Sidebar() {
     return (
         // Your JSX goes here
-         <aside className="sidebar">
-            <h2 className="logo">Book_flow</h2>
+         <aside className="w-60 min-h-screen bg-[#163b65] text-white px-5 py-[25px]">
+            <h2 className="text-2xl mb-10">Book_flow</h2>
             <nav>
-                <a href="index.html">Dashboard</a>
-                <a href="create_invoice.html">Invoices</a>
-                <a href="#">Customers</a>
-                <a href="#">Income</a>
-                <a href="#">Expenses</a>
+                <a href="index.html"
+                className="block text-white no-underline px-3 py-3.5 mb-2 rounded-md"
+                >Dashboard</a>
+
+                <a href="create_invoice.html"
+                className="block text-white no-underline px-3 py-3.5 mb-2 rounded-md"
+                >Invoices</a>
+
+                <a href="#"
+                className="block text-white no-underline px-3 py-3.5 mb-2 rounded-md"
+                >Customers</a>
+
+                <a href="#"
+                className="block text-white no-underline px-3 py-3.5 mb-2 rounded-md"
+                >Income</a>
+
+                <a href="#" 
+                className="block text-white no-underline px-3 py-3.5 mb-2 rounded-md"
+                >Expenses</a>
             </nav>
         </aside>
     )
