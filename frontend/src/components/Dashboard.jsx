@@ -1,22 +1,40 @@
 function Dashboard(){ 
    return (
         // Dashboard content goes here
-         <main className="main-content">
+         <main className="flex-1 bg-[#f4f7fb] p-8">
 
-            <h1 className="text-3xl font-bold text-blue-800">Dashboard</h1>
-            <p>Welcome to Book_flow. Manage your business finances in one place.</p>
+         <h1>Book_flow Dashboard</h1>
 
-            <section class="dashboard-section">
+         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+            <div className="bg-white p-5 rounded-xl shadow-sm">
 
-                <h2>Invoice Management</h2>
+            <h2 className="text-sm font-medium text-gray-500">Total Income</h2>
+            <p className="text-2xl font-bold text-gray-800 mt-2">R0.00</p>
+            </div>
 
-                <p>Create and manage invoices for your customers.</p>
+            <div className="bg-white p-5 rounded-xl shadow-sm">
 
-                <a href="create_invoice.html" class="create-button">
-                    + Create Invoice
-                </a>
+            <h2 className="text-sm font-medium text-gray-500">Total Expenses</h2>
+            <p className="text-2xl font-bold text-gray-800 mt-2">R0.00</p>
+            </div>
 
-            </section>
+            <div className="bg-white p-5 rounded-xl shadow-sm">
+            <h2 className="text-sm font-medium text-gray-500">Outstanding Invoices</h2>
+            <p className="text-2xl font-bold text-gray-800 mt-2">0</p>
+            </div>
+
+            <div className="bg-white p-5 rounded-xl shadow-sm">
+            <h2 className="text-sm font-medium text-gray-500">Total Customers</h2>
+            <p className="text-2xl font-bold text-gray-800 mt-2">0</p>
+            </div>
+         </div>
+         <div>
+            <h3>Recent Transactions</h3>
+            <p>None Available</p>
+
+            <h3>Recent Invoices</h3>
+            <p>None Available</p>
+         </div>
 
         </main>
     )

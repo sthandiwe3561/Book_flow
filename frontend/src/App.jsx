@@ -3,7 +3,7 @@ import Dashboard from './components/Dashboard'
 
 function App() {
     return (
-        <div className="app-container">
+        <div className="flex min-h-screen">
             <Sidebar />
             <Dashboard />
         </div>
