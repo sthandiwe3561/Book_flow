@@ -28,38 +28,61 @@ function Dashboard(){
             <p className="text-2xl font-bold text-gray-800 mt-2">0</p>
             </div>
          </div>
-         <div>
-           <div className="mt-10">
+    <div className="mt-10">
     <h2 className="text-xl font-semibold text-gray-800 mb-5">
         Recent Transactions
     </h2>
 
     <div className="bg-white rounded-xl shadow-sm p-5">
         <table className="w-full text-left">
-            <thead>
+            <thead className="bg-gray-50 text-gray-500">
                 <tr>
-                    <th>Date</th>
-                    <th>Description</th>
-                    <th>Type</th>
-                    <th>Amount</th>
+                    <th className="p-3 font-medium">Date</th>
+                    <th className="p-3 font-medium">Description</th>
+                    <th className="p-3 font-medium">Type</th>
+                    <th className="p-3 font-medium">Amount</th>
                 </tr>
             </thead>
 
-            <tbody>
+          <tbody>
                 <tr>
-                    <td>15 Dec 2026</td>
-                    <td>Garden maintenance</td>
-                    <td>Income</td>
-                    <td>R1,500.00</td>
+                    <td colSpan="5" className="p-5 text-center text-gray-500">
+                        No transactions available yet
+                    </td>
                 </tr>
-            </tbody>
+        </tbody>
+        </table>
+    </div>
+
+
+           <div className="mt-10">
+    <h2 className="text-xl font-semibold text-gray-800 mb-5">
+        Recent Invoices
+    </h2>
+
+    <div className="bg-white rounded-xl shadow-sm p-5">
+        <table className="w-full text-left text-sm">
+            <thead className="bg-gray-50 text-gray-500">
+                <tr>
+                    <th className="p-3 font-medium">Invoice</th>
+                    <th className="p-3 font-medium">Customer</th>
+                    <th className="p-3 font-medium">Date</th>
+                    <th className="p-3 font-medium">Amount</th>
+                    <th className="p-3 font-medium">Status</th>
+                </tr>
+            </thead>
+           
+           <tbody>
+                <tr>
+                    <td colSpan="5" className="p-5 text-center text-gray-500">
+                        No invoices available yet
+                    </td>
+                </tr>
+        </tbody>
         </table>
     </div>
 </div>
-
-            <h3>Recent Invoices</h3>
-            <p>None Available</p>
-         </div>
+ </div>
 
         </main>
     )
