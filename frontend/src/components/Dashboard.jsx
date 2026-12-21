@@ -46,9 +46,10 @@ function Dashboard(){
 
           <tbody>
                 <tr>
-                    <td colSpan="5" className="p-5 text-center text-gray-500">
-                        No transactions available yet
-                    </td>
+                    <td>15 Dec 2026</td>
+                    <td>Garden maintenance</td>
+                    <td>Income</td>
+                    <td>R1,500.00</td>
                 </tr>
         </tbody>
         </table>
@@ -72,13 +73,33 @@ function Dashboard(){
                 </tr>
             </thead>
            
-           <tbody>
-                <tr>
-                    <td colSpan="5" className="p-5 text-center text-gray-500">
-                        No invoices available yet
-                    </td>
-                </tr>
+          
+        <tbody>
+            <tr className="border-b border-gray-100">
+                <td className="p-3 text-gray-800 font-medium">INV-001</td>
+                <td className="p-3 text-gray-600">Thando</td>
+                <td className="p-3 text-gray-600">15 Dec 2026</td>
+                <td className="p-3 text-gray-800 font-semibold">R1,500.00</td>
+                <td className="p-3">
+                    <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">
+                        Paid
+                    </span>
+                </td>
+            </tr>
+
+            <tr className="border-b border-gray-100">
+                <td className="p-3 text-gray-800 font-medium">INV-002</td>
+                <td className="p-3 text-gray-600">Sipho</td>
+                <td className="p-3 text-gray-600">17 Dec 2026</td>
+                <td className="p-3 text-gray-800 font-semibold">R2,500.00</td>
+                <td className="p-3">
+                    <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">
+                        Unpaid
+                    </span>
+                </td>
+            </tr>
         </tbody>
+                    
         </table>
     </div>
 </div>

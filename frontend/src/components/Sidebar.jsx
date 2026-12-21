@@ -1,7 +1,7 @@
 function Sidebar() {
     return (
         // Your JSX goes here
-         <aside className="w-60 min-h-screen bg-[#163b65] text-white px-5 py-[25px]">
+        <aside className="sticky top-0 h-screen w-60 shrink-0 bg-[#163b65] text-white px-5 py-[25px]">
             <h2 className="text-2xl mb-10">Book_flow</h2>
             <nav>
                 <a href="index.html"
