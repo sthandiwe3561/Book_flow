@@ -25,6 +25,30 @@ function Invoice_management(){
         <p>R0,00</p>
         </div>
 </div>
+
+<div className="bg-white p-6 rounded-lg shadow-sm mt-8">
+    <h2 className="text-lg font-semibold mb-5">Recent Invoices</h2>
+
+    <table className="w-full text-left text-sm">
+        <thead>
+            <tr className="border-b border-gray-200 text-gray-500">
+                <th className="p-3">Invoice No.</th>
+                <th className="p-3">Customer</th>
+                <th className="p-3">Date</th>
+                <th className="p-3">Amount</th>
+                <th className="p-3">Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td colSpan="5" className="p-6 text-center text-gray-500">
+                    No invoices available yet.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
         </div>
     )
 }
