@@ -10,8 +10,8 @@ function App() {
             <div className="flex min-h-screen">
                 <Sidebar />
             <Routes>
-                <Route path='/' element={Dashboard} />
-                <Route path='/Invoice' element={Invoice_management} />               
+                <Route path='/' element={<Dashboard/>} />
+                <Route path='/Invoice' element={<Invoice_management/>} />               
              </Routes>
             </div>
         </BrowserRouter>
