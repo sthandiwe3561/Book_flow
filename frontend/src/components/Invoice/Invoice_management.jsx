@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function Invoice_management(){
     return(
     <div className="flex-1 bg-[#f4f7fb] p-8">
@@ -11,9 +13,13 @@ function Invoice_management(){
                 </p>
             </div>
 
-            <button className="bg-[#163b65] text-white px-5 py-3 rounded-md hover:bg-[#102d4d]">
+            <Link
+                to="/create-invoice"
+                className="bg-[#163b65] text-white px-5 py-3 rounded-md hover:bg-[#102d4d]"
+            >
                 + Create Invoice
-            </button>
+            </Link>
+
         </div>
             
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
