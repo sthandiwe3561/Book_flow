@@ -1,28 +1,40 @@
 function Invoice_management(){
     return(
-        <div>
-        <h1>Invoice Management</h1>
-        <p>Manage your business invoices</p>
-        <button>Create Invoice</button>
+        <div className="flex-1 bg-[#f4f7fb] p-8">
+            <div className="flex justify-between items-center">
+    <div>
+        <h1 className="text-2xl font-bold text-gray-800">
+            Invoice Management
+        </h1>
+        <p className="text-gray-500 mt-1">
+            Manage your business invoices
+        </p>
+    </div>
+
+    <button className="bg-[#163b65] text-white px-5 py-3 rounded-md hover:bg-[#102d4d]">
+        + Create Invoice
+    </button>
+</div>
+      
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
         <div className="bg-white p-5 rounded-lg shadow-sm">
-         <h2>Total Invoices</h2>
-         <p>0</p>
+         <h2 className="text-sm text-gray-500 font-medium">Total Invoices</h2>
+         <p className="text-2xl font-bold text-gray-800 mt-2">0</p>
         </div>
 
         <div className="bg-white p-5 rounded-lg shadow-sm">
-        <h2>Paid Invoices</h2>
-        <p>0</p>
+        <h2  className="text-sm text-gray-500 font-medium">Paid Invoices</h2>
+        <p className="text-2xl font-bold text-gray-800 mt-2">0</p>
         </div>
 
         <div className="bg-white p-5 rounded-lg shadow-sm">
-        <h2>Unpaid Invoices</h2>
-        <p>0</p>
+        <h2  className="text-sm text-gray-500 font-medium">Unpaid Invoices</h2>
+        <p className="text-2xl font-bold text-gray-800 mt-2">0</p>
         </div>
 
          <div className="bg-white p-5 rounded-lg shadow-sm">
-        <h2>Outstanding Amount</h2>
-        <p>R0,00</p>
+        <h2  className="text-sm text-gray-500 font-medium">Outstanding Amount</h2>
+        <p className="text-2xl font-bold text-gray-800 mt-2">R0,00</p>
         </div>
 </div>
 
