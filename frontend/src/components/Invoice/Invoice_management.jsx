@@ -41,6 +41,28 @@ function Invoice_management(){
         <div className="bg-white p-6 rounded-lg shadow-sm mt-8">
             <h2 className="text-lg font-semibold mb-5">Recent Invoices</h2>
 
+            <div className="flex items-center gap-3 mb-5">
+
+                {/* Search */}
+                <div className="flex-1 relative">
+                    <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Search invoice or customer..."
+                        className="w-full border border-gray-200 rounded-md pl-10 pr-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-200"
+                    />
+                </div>
+
+                {/* Filter */}
+                <select className="border border-gray-200 rounded-md px-4 py-2.5 bg-white outline-none focus:ring-2 focus:ring-blue-200">
+                    <option value="all">All Invoices</option>
+                    <option value="paid">Paid</option>
+                    <option value="unpaid">Unpaid</option>
+                    <option value="partial">Partially Paid</option>
+                </select>
+            </div>
+
             <table className="w-full text-left text-sm">
                 <thead>
                     <tr className="border-b border-gray-200 text-gray-500">
