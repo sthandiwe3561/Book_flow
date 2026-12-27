@@ -114,27 +114,85 @@ The technologies planned for this project include:
 - **SQL:** Database queries and operations.
 - **Git and GitHub:** Version control and project management.
 
+
 ## 7. Development Roadmap
 
+### Project Setup and Frontend Development
+
 - [x] Create project repository.
-- [ ] Project planning and documentation.
-- [ ] Design invoice interface using HTML.
-- [ ] Style invoice interface using CSS.
-- [ ] Learn and implement HTML forms.
-- [ ] Connect frontend to Python using Flask.
-- [ ] Implement invoice calculations.
+- [x] Set up React frontend using Vite.
+- [x] Set up Tailwind CSS.
+- [x] Create sidebar navigation.
+- [x] Design dashboard layout.
+- [x] Create invoice management interface.
+- [x] Design initial invoice creation form.
+
+### Documentation and Planning
+
+- [x] Create initial project README.
+- [ ] Document functional and non-functional requirements.
+- [ ] Document system architecture.
+- [ ] Document database design.
+
+### Backend Development
+
+- [ ] Set up Flask backend.
+- [ ] Create backend routes and application logic.
+- [ ] Connect frontend to backend.
+- [ ] Implement data validation.
+
+### Database Development
+
 - [ ] Learn SQL and database fundamentals.
 - [ ] Design and create database tables.
 - [ ] Implement invoice storage and retrieval.
+- [ ] Implement customer data storage.
+
+### Application Features
+
+- [ ] Implement invoice creation and calculations.
 - [ ] Develop customer management.
 - [ ] Develop income management.
 - [ ] Develop expense management.
 - [ ] Implement financial summaries.
 - [ ] Generate PDF invoices and reports.
+
+### Testing and Deployment
+
 - [ ] Test application functionality.
+- [ ] Fix bugs and improve performance.
 - [ ] Deploy the application.
 
-## 8. Learning Journey
+## 8. Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- Python
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/sthandiwe3561/Book_flow.git
+```
+
+### Install frontend dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### Start the frontend development server
+
+```bash
+npm run dev
+```
+
+*Backend installation and setup instructions will be added once the Flask backend has been implemented.*
+
+## 9. Learning Journey
 
 Book_flow is being developed incrementally, with an emphasis on understanding the fundamentals of software development.
 
@@ -142,15 +200,11 @@ Rather than relying heavily on frameworks and libraries to handle processes auto
 
 Each feature will be an opportunity to learn, experiment, solve problems and improve my programming skills.
 
-## 9. Project Vision
+## 10. Project Vision
 
 My vision is to develop a practical, reliable and user-friendly bookkeeping system that helps small businesses manage their financial records more efficiently.
 
 What started as an opportunity to practise programming is also an opportunity to use technology to solve a real problem and make a difference in a family business.
-
-
-
-
 
 
 
