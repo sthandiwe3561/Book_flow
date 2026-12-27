@@ -26,6 +26,7 @@ Some of the challenges include:
 
 These challenges highlight the need for a centralised system that can simplify bookkeeping processes and improve financial record management.
 
+
 ## 3. Project Purpose
 
 The purpose of Book_flow is to develop a system that helps the business:
@@ -42,25 +43,33 @@ The goal is to improve the business's bookkeeping processes, reduce unnecessary 
 
 ## 4. Project Goals
 
-This project also serves as a practical learning experience to:
+The primary goal of Book_flow is to help the gardening services business improve its financial record-keeping processes by providing a centralised system for documenting, organising and tracking its financial activities.
 
-- Strengthen my Python programming skills.
+### Business Goals
 
-- Develop frontend skills using React and JavaScript.
+The application aims to:
 
-- Learn frontend styling using Tailwind CSS.
+- Centralise the business's financial records in one organised system.
+- Maintain accurate records of invoices, income, expenses and customer information.
+- Track money received and money spent by the business.
+- Keep financial transactions and supporting records organised and accessible.
+- Prepare well-organised financial records and books for the accountant.
+- Reduce the additional time and costs associated with accountants having to sort and organise financial documents before performing their actual accounting work.
+- Improve the overall efficiency of the business's bookkeeping and financial administration.
 
-- Understand backend development using Flask.
+### Development and Learning Goals
 
-- Learn SQL and relational database management.
+This project also serves as an opportunity to strengthen my software development skills by:
 
-- Understand how frontend applications communicate with backend systems.
-
-- Learn how to design and structure databases.
-
-- Practise software development principles and problem-solving.
-
-- Gain experience building and deploying a full-stack application.
+- Improving my Python programming skills.
+- Developing frontend applications using React and JavaScript.
+- Learning frontend styling using Tailwind CSS.
+- Understanding backend development using Flask.
+- Learning SQL and relational database management.
+- Understanding how frontend applications communicate with backend systems.
+- Learning how to design and structure databases.
+- Practising software development principles and problem-solving.
+- Gaining practical experience in building and deploying a full-stack application.
 
 
 ## 5. Planned Features
