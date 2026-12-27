@@ -1,4 +1,26 @@
+ import { useState } from "react";
+ 
  function Create_invoice() {
+    // Stores the selected customer type (existing or new).
+    // setCustomerType updates the state when the user switches options.
+    const [customerType, setCustomerType] = useState("existing");
+
+    // Switch to the existing customer section
+    function showExistingCustomer() {
+        setCustomerType("existing");
+    }
+
+    // Switch to the new customer section
+    function showNewCustomer() {
+        setCustomerType("new");
+    }
+
+    // Stores the new customer's information
+    const [customerName, setCustomerName] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
+    const [emailAddress, setEmailAddress] = useState("");
+    const [customerAddress, setCustomerAddress] = useState("");
+
     return (
         <div className="flex-1 bg-[#f4f7fb] p-8">
 
@@ -19,21 +41,113 @@
                             Customer Information
                         </h2>
 
-                        <div className="flex gap-3">
+                        {/* Customer Type Buttons */}
+                        <div className="flex gap-3 mb-6">
+
                             <button
                                 type="button"
-                                className="px-4 py-2 rounded-md bg-[#163b65] text-white"
+                                onClick={showExistingCustomer}
+                                className={`px-4 py-2 rounded-md ${
+                                    customerType === "existing"
+                                        ? "bg-[#163b65] text-white"
+                                        : "border border-gray-200 text-gray-700 hover:bg-gray-50"
+                                }`}
                             >
                                 Existing Customer
                             </button>
 
-                            <button
+                             <button
                                 type="button"
-                                className="px-4 py-2 rounded-md border border-gray-200 text-gray-700 hover:bg-gray-50"
+                                onClick={showNewCustomer}
+                                className={`px-4 py-2 rounded-md ${
+                                    customerType === "new"
+                                        ? "bg-[#163b65] text-white"
+                                        : "border border-gray-200 text-gray-700 hover:bg-gray-50"
+                                }`}
                             >
                                 New Customer
                             </button>
                         </div>
+
+                        {/* Existing Customer Fields */}
+                        {customerType === "existing" && (
+                            <div>
+
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    Select Customer
+                                </label>
+
+                                <select className="w-full border border-gray-200 rounded-md p-2.5 bg-white">
+                                    <option value="">Choose a customer</option>
+                                    <option value="customer1">Customer 1</option>
+                                    <option value="customer2">Customer 2</option>
+                                </select>
+
+                            </div>
+                        )}
+
+                          {/* New Customer Fields */}
+                        {customerType === "new" && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Customer Name
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            value={customerName}
+                                            onChange={(event) => setCustomerName(event.target.value)}
+                                            placeholder="Enter customer name"
+                                            className="w-full border border-gray-200 rounded-md p-2.5"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        value ={phoneNumber}
+                                        onChange={(event) => setPhoneNumber(event.target.value)}
+                                        placeholder="Enter phone number"
+                                        className="w-full border border-gray-200 rounded-md p-2.5"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        value={emailAddress}
+                                        onChange={(event) => setEmailAddress(event.target.value)}
+                                        placeholder="Enter email address"
+                                        className="w-full border border-gray-200 rounded-md p-2.5"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Address
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        value={customerAddress}
+                                        onChange={(event) => setCustomerAddress(event.target.value)}
+                                        placeholder="Enter customer address"
+                                        className="w-full border border-gray-200 rounded-md p-2.5"
+                                    />
+                                </div>
+
+                            </div>
+                        )}
                     </div>
 
                     {/* Invoice Details */}
