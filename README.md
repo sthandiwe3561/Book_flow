@@ -45,13 +45,23 @@ The goal is to improve the business's bookkeeping processes, reduce unnecessary 
 This project also serves as a practical learning experience to:
 
 - Strengthen my Python programming skills.
-- Develop frontend skills using HTML, CSS and JavaScript.
+
+- Develop frontend skills using React and JavaScript.
+
+- Learn frontend styling using Tailwind CSS.
+
 - Understand backend development using Flask.
+
 - Learn SQL and relational database management.
+
 - Understand how frontend applications communicate with backend systems.
+
 - Learn how to design and structure databases.
+
 - Practise software development principles and problem-solving.
+
 - Gain experience building and deploying a full-stack application.
+
 
 ## 5. Planned Features
 
@@ -95,11 +105,11 @@ This project also serves as a practical learning experience to:
 
 The technologies planned for this project include:
 
-- **HTML:** Structure of the application.
-- **CSS:** Styling and layout.
-- **JavaScript:** Frontend interactivity.
+- **React:** Building the frontend user interface.
+- **Tailwind CSS:** Styling and layout of the frontend.
+- **JavaScript:** Frontend functionality and application logic.
 - **Python:** Backend programming and business logic.
-- **Flask:** Python web framework.
+- **Flask:**  Python web framework for backend development.
 - **SQLite:** Database management.
 - **SQL:** Database queries and operations.
 - **Git and GitHub:** Version control and project management.
@@ -137,3 +147,23 @@ Each feature will be an opportunity to learn, experiment, solve problems and imp
 My vision is to develop a practical, reliable and user-friendly bookkeeping system that helps small businesses manage their financial records more efficiently.
 
 What started as an opportunity to practise programming is also an opportunity to use technology to solve a real problem and make a difference in a family business.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
