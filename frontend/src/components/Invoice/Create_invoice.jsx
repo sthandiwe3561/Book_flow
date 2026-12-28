@@ -37,6 +37,19 @@
         }
     ]);
 
+    function updateItem(index, field, value) {
+         setInvoiceItems((previousItems) => {
+            const updatedItems = [...previousItems];
+            updatedItems[index] = {
+                ...updatedItems[index],
+                [field]: value
+            };
+            
+            return updatedItems
+          });
+
+    }
+
     return (
         <div className="flex-1 bg-[#f4f7fb] p-8">
 
@@ -263,36 +276,45 @@
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-12 gap-3 items-center">
-                            <input
+                        {invoiceItems.map((item, index) => (
+                        <div key={index} className="grid grid-cols-12 gap-3 items-center">
+
+                            {/* Description input */}
+                              <input
                                 type="text"
                                 value={item.description}
-                                onChange={(event) => setInvoiceItems(index, "description", event.target.value)}
+                                onChange={(event) => updateItem(index, "description", event.target.value)}
                                 placeholder="Describe the service"
                                 className="col-span-5 min-w-0 border border-gray-200 rounded-md p-2"
                             />
 
-                            <input
+                            {/* Quantity input */}
+                              <input
                                 type="number"
                                 value={item.quantity}
-                                onChange={(event) => setInvoiceItems(index,"quantity",event.target.value)}
+                                onChange={(event) => updateItem(index,"quantity",event.target.value)}
                                 placeholder="1"
                                 className="col-span-2 min-w-0 border border-gray-200 rounded-md p-2"
                             />
 
-                            <input
+                            {/* Unit Price input */}
+                             <input
                                 type="number"
                                 value={item.unitPrice}
-                                onChange={(event) => setInvoiceItems(index,"unitPrice",event.target.value)}
+                                onChange={(event) => updateItem(index,"unitPrice",event.target.value)}
                                 placeholder="0.00"
                                 className="col-span-2 min-w-0 border border-gray-200 rounded-md p-2"
                             />
 
+                            {/* Amount */}
                             <div className="col-span-3 border border-gray-200 rounded-md p-2 text-gray-500">
                                 R0.00
                             </div>
-                        </div>
 
+
+                        </div>
+                    ))}
+                          
                         <button
                             type="button"
                             className="mt-4 text-blue-700 text-sm font-medium hover:text-blue-900"
