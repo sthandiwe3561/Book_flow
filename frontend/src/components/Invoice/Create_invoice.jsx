@@ -21,6 +21,22 @@
     const [emailAddress, setEmailAddress] = useState("");
     const [customerAddress, setCustomerAddress] = useState("");
 
+    // Stores the invoice details
+    const [invoiceNumber, setInvoiceNumber] = useState("");
+    const [paymentTerms, setPaymentTerms] = useState("Due on Receipt");
+    const [currency, setCurrency] = useState("ZAR");
+    const [invoiceDate, setInvoiceDate] = useState("");
+    const [dueDate, setDueDate] = useState("");
+
+    // Stores all the items added to the invoice
+    const [invoiceItems, setInvoiceItems] = useState([
+        {
+            description: "",
+            quantity: 1,
+            unitPrice: 0
+        }
+    ]);
+
     return (
         <div className="flex-1 bg-[#f4f7fb] p-8">
 
@@ -164,6 +180,8 @@
                                 </label>
                                 <input
                                     type="text"
+                                    value={invoiceNumber}
+                                    onChange={(event) => setInvoiceNumber(event.target.value)}
                                     placeholder="Invoice number"
                                     className="w-full border border-gray-200 rounded-md p-2.5"
                                 />
@@ -173,7 +191,11 @@
                                 <label className="block text-sm font-medium text-gray-700 mb-2">
                                     Payment Terms
                                 </label>
-                                <select className="w-full border border-gray-200 rounded-md p-2.5 bg-white">
+                                <select 
+                                 value={paymentTerms}
+                                 onChange={(event) => setPaymentTerms(event.target.value)}
+                                className="w-full border border-gray-200 rounded-md p-2.5 bg-white"
+                                >
                                     <option>Due on Receipt</option>
                                     <option>7 Days</option>
                                     <option>14 Days</option>
@@ -185,7 +207,10 @@
                                 <label className="block text-sm font-medium text-gray-700 mb-2">
                                     Currency
                                 </label>
-                                <select className="w-full border border-gray-200 rounded-md p-2.5 bg-white">
+                                <select 
+                                value={currency}
+                                onChange={(event) => setCurrency(event.target.value)}
+                                className="w-full border border-gray-200 rounded-md p-2.5 bg-white">
                                     <option>ZAR (South African Rand)</option>
                                 </select>
                             </div>
@@ -196,6 +221,8 @@
                                 </label>
                                 <input
                                     type="date"
+                                    value={invoiceDate}
+                                    onChange={(event) => setInvoiceDate(event.target.value)}
                                     className="w-full border border-gray-200 rounded-md p-2.5"
                                 />
                             </div>
@@ -206,6 +233,8 @@
                                 </label>
                                 <input
                                     type="date"
+                                    value={dueDate}
+                                    onChange={(event) => setDueDate(event.target.value)}
                                     className="w-full border border-gray-200 rounded-md p-2.5"
                                 />
                             </div>
@@ -237,18 +266,24 @@
                         <div className="grid grid-cols-12 gap-3 items-center">
                             <input
                                 type="text"
+                                value={item.description}
+                                onChange={(event) => setInvoiceItems(index, "description", event.target.value)}
                                 placeholder="Describe the service"
                                 className="col-span-5 min-w-0 border border-gray-200 rounded-md p-2"
                             />
 
                             <input
                                 type="number"
+                                value={item.quantity}
+                                onChange={(event) => setInvoiceItems(index,"quantity",event.target.value)}
                                 placeholder="1"
                                 className="col-span-2 min-w-0 border border-gray-200 rounded-md p-2"
                             />
 
                             <input
                                 type="number"
+                                value={item.unitPrice}
+                                onChange={(event) => setInvoiceItems(index,"unitPrice",event.target.value)}
                                 placeholder="0.00"
                                 className="col-span-2 min-w-0 border border-gray-200 rounded-md p-2"
                             />
