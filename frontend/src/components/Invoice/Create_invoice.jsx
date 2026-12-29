@@ -63,6 +63,13 @@
         ]);
     }
 
+    //delete a item
+    function deleteItem(index) {
+        setInvoiceItems((previousItems) =>
+            previousItems.filter((item, itemIndex) => itemIndex !== index)
+        );
+    }
+
     return (
         <div className="flex-1 bg-[#f4f7fb] p-8">
 
@@ -274,7 +281,24 @@
                             Items
                         </h2>
 
+
                         <div className="grid grid-cols-12 gap-3 mb-2">
+                            <p className="col-span-4 text-sm font-medium text-gray-700">
+                                Description
+                            </p>
+                            <p className="col-span-2 text-sm font-medium text-gray-700">
+                                Quantity
+                            </p>
+                            <p className="col-span-2 text-sm font-medium text-gray-700">
+                                Unit Price
+                            </p>
+                            <p className="col-span-3 text-sm font-medium text-gray-700">
+                                Amount
+                            </p>
+                            <div className="col-span-1"></div>
+                        </div>
+
+                        {/* <div className="grid grid-cols-12 gap-3 mb-2">
                             <p className="col-span-5 text-sm font-medium text-gray-700">
                                 Description
                             </p>
@@ -287,7 +311,7 @@
                             <p className="col-span-3 text-sm font-medium text-gray-700">
                                 Amount
                             </p>
-                        </div>
+                        </div> */}
 
                         {invoiceItems.map((item, index) => (
                         <div key={index} className="grid grid-cols-12 gap-3 items-center">
@@ -298,7 +322,7 @@
                                 value={item.description}
                                 onChange={(event) => updateItem(index, "description", event.target.value)}
                                 placeholder="Describe the service"
-                                className="col-span-5 min-w-0 border border-gray-200 rounded-md p-2"
+                                className="col-span-4 min-w-0 border border-gray-200 rounded-md p-2"
                             />
 
                             {/* Quantity input */}
@@ -324,6 +348,14 @@
                                 R0.00
                             </div>
 
+                            <button
+                                type="button"
+                                onClick={() => deleteItem(index)}
+                                className="col-span-1 text-red-500 hover:text-red-700"
+                                title="Remove item"
+                            >
+                                <i className="fa-solid fa-xmark"></i>
+                            </button>
 
                         </div>
                     ))}
