@@ -37,6 +37,7 @@
         }
     ]);
 
+    //Updating the items already added
     function updateItem(index, field, value) {
          setInvoiceItems((previousItems) => {
             const updatedItems = [...previousItems];
@@ -48,6 +49,18 @@
             return updatedItems
           });
 
+    }
+
+    //Adding the new item input 
+    function addItem() {
+        setInvoiceItems((previousItems) => [
+            ...previousItems,
+            {
+                description: "",
+                quantity: 1,
+                unitPrice: 0
+            }
+        ]);
     }
 
     return (
@@ -317,6 +330,7 @@
                           
                         <button
                             type="button"
+                            onClick={addItem}
                             className="mt-4 text-blue-700 text-sm font-medium hover:text-blue-900"
                         >
                             + Add Item
