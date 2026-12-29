@@ -28,6 +28,10 @@
     const [invoiceDate, setInvoiceDate] = useState("");
     const [dueDate, setDueDate] = useState("");
 
+
+    //warnings
+    const [showItemWarning, setShowItemWarning] = useState(false)
+
     // Stores all the items added to the invoice
     const [invoiceItems, setInvoiceItems] = useState([
         {
@@ -53,6 +57,20 @@
 
     //Adding the new item input 
     function addItem() {
+          const hasIncompleteItem = invoiceItems.some((item) => {
+                return (
+                    item.description.trim() === "" ||
+                    Number(item.quantity) <= 0 ||
+                    item.unitPrice === "" ||
+                    Number(item.unitPrice) < 0
+                );
+            });
+
+        if (hasIncompleteItem) {
+                setShowItemWarning(true);
+        } else {
+                setShowItemWarning(false);
+        }
         setInvoiceItems((previousItems) => [
             ...previousItems,
             {
@@ -280,8 +298,14 @@
                         <h2 className="text-lg font-semibold text-gray-800 mb-4">
                             Items
                         </h2>
-
-
+                  
+                        //warning if the is empty input
+                        {showItemWarning && (
+                            <div className="bg-red-50 border border-red-200 text-red-700 rounded-md p-3 mb-4 text-sm">
+                                <i className="fa-solid fa-circle-exclamation mr-2"></i>
+                                Please complete the previous invoice item before continuing.
+                            </div>
+                        )}
                         <div className="grid grid-cols-12 gap-3 mb-2">
                             <p className="col-span-4 text-sm font-medium text-gray-700">
                                 Description
@@ -298,20 +322,6 @@
                             <div className="col-span-1"></div>
                         </div>
 
-                        {/* <div className="grid grid-cols-12 gap-3 mb-2">
-                            <p className="col-span-5 text-sm font-medium text-gray-700">
-                                Description
-                            </p>
-                            <p className="col-span-2 text-sm font-medium text-gray-700">
-                                Quantity
-                            </p>
-                            <p className="col-span-2 text-sm font-medium text-gray-700">
-                                Unit Price
-                            </p>
-                            <p className="col-span-3 text-sm font-medium text-gray-700">
-                                Amount
-                            </p>
-                        </div> */}
 
                         {invoiceItems.map((item, index) => (
                         <div key={index} className="grid grid-cols-12 gap-3 items-center">
