@@ -41,6 +41,14 @@
         }
     ]);
 
+    //notes 
+    const [notes, setNotes] = useState("");
+
+    //subtotal  varaible
+    const subtotal = invoiceItems.reduce((total, item) => {
+    return total + (Number(item.unitPrice) * Number(item.quantity));
+    }, 0);
+
     //Updating the items already added
     function updateItem(index, field, value) {
          setInvoiceItems((previousItems) => {
@@ -238,7 +246,7 @@
                                 />
                             </div>
 
-                            <div>
+                            {/* <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-2">
                                     Payment Terms
                                 </label>
@@ -252,9 +260,9 @@
                                     <option>14 Days</option>
                                     <option>30 Days</option>
                                 </select>
-                            </div>
+                            </div> */}
 
-                            <div>
+                            {/* <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-2">
                                     Currency
                                 </label>
@@ -264,7 +272,7 @@
                                 className="w-full border border-gray-200 rounded-md p-2.5 bg-white">
                                     <option>ZAR (South African Rand)</option>
                                 </select>
-                            </div>
+                            </div> */}
 
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -278,7 +286,7 @@
                                 />
                             </div>
 
-                            <div>
+                            {/* <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-2">
                                     Due Date
                                 </label>
@@ -288,7 +296,7 @@
                                     onChange={(event) => setDueDate(event.target.value)}
                                     className="w-full border border-gray-200 rounded-md p-2.5"
                                 />
-                            </div>
+                            </div> */}
 
                         </div>
                     </div>
@@ -298,8 +306,8 @@
                         <h2 className="text-lg font-semibold text-gray-800 mb-4">
                             Items
                         </h2>
-                  
-                        //warning if the is empty input
+                        
+                        {/*  warning if the is empty input */}
                         {showItemWarning && (
                             <div className="bg-red-50 border border-red-200 text-red-700 rounded-md p-3 mb-4 text-sm">
                                 <i className="fa-solid fa-circle-exclamation mr-2"></i>
@@ -354,9 +362,15 @@
                             />
 
                             {/* Amount */}
+
+                            {/* Amount */}
                             <div className="col-span-3 border border-gray-200 rounded-md p-2 text-gray-500">
-                                R0.00
+                                R{(Number(item.unitPrice) * Number(item.quantity)).toFixed(2)}
                             </div>
+                          
+                            {/* <div className="col-span-3 border border-gray-200 rounded-md p-2 text-gray-500">
+                                R0.00
+                            </div> */}
 
                             <button
                                 type="button"
@@ -395,6 +409,8 @@
 
                             <textarea
                                 rows="4"
+                                value={notes}
+                                onChange={(event) => setNotes(event.target.value)}
                                 placeholder="Add any additional information or payment instructions..."
                                 className="w-full border border-gray-200 rounded-md p-3 outline-none focus:ring-2 focus:ring-blue-200 resize-none"
                             ></textarea>
@@ -438,7 +454,7 @@
                         <div className="flex justify-between mb-4">
                             <p className="text-sm text-gray-600">Subtotal</p>
                             <p className="text-sm font-medium text-gray-800">
-                                R0.00
+                                R{subtotal.toFixed(2)}
                             </p>
                         </div>
 
