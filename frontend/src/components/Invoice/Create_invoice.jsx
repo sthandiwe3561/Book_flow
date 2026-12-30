@@ -23,11 +23,7 @@
 
     // Stores the invoice details
     const [invoiceNumber, setInvoiceNumber] = useState("");
-    const [paymentTerms, setPaymentTerms] = useState("Due on Receipt");
-    const [currency, setCurrency] = useState("ZAR");
     const [invoiceDate, setInvoiceDate] = useState("");
-    const [dueDate, setDueDate] = useState("");
-
 
     //warnings
     const [showItemWarning, setShowItemWarning] = useState(false)
@@ -44,10 +40,11 @@
     //notes 
     const [notes, setNotes] = useState("");
 
-    //subtotal  varaible
+    //subtotal and grandtotal  varaible
     const subtotal = invoiceItems.reduce((total, item) => {
     return total + (Number(item.unitPrice) * Number(item.quantity));
     }, 0);
+    const grandtotal = subtotal;
 
     //Updating the items already added
     function updateItem(index, field, value) {
@@ -368,10 +365,7 @@
                                 R{(Number(item.unitPrice) * Number(item.quantity)).toFixed(2)}
                             </div>
                           
-                            {/* <div className="col-span-3 border border-gray-200 rounded-md p-2 text-gray-500">
-                                R0.00
-                            </div> */}
-
+                        
                             <button
                                 type="button"
                                 onClick={() => deleteItem(index)}
@@ -459,12 +453,12 @@
                         </div>
 
                         {/* Discount */}
-                        <div className="flex justify-between mb-4">
+                        {/* <div className="flex justify-between mb-4">
                             <p className="text-sm text-gray-600">Discount</p>
                             <p className="text-sm font-medium text-gray-800">
                                 R0.00
                             </p>
-                        </div>
+                        </div> */}
 
                         <hr className="border-gray-200 my-4" />
 
@@ -474,7 +468,7 @@
                                 Grand Total
                             </p>
                             <p className="text-xl font-bold text-[#163b65]">
-                                R0.00
+                                R{grandtotal.toFixed(2)}
                             </p>
                         </div>
 
