@@ -10,9 +10,24 @@ def get_db_connection():
 
     return connection
 
-if __name__ == "__main__":
+def create_customers_table():
     connection = get_db_connection()
 
-    print("Database connected successfully!")
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS customers (
+            customer_id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            estate TEXT NOT NULL,
+            plot_no TEXT NOT NULL,
+            title TEXT NOT NULL,
+            phone_number TEXT,
+            email_address TEXT
+        )
+    """)
 
+    connection.commit()
     connection.close()
+
+if __name__ == "__main__":
+    create_customers_table()
+    print("Customers table created successfully!")
