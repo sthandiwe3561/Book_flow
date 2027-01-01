@@ -28,6 +28,15 @@ def create_customers_table():
     connection.commit()
     connection.close()
 
+def get_all_customers():
+    connection = get_db_connection()
+
+    customers = connection.execute("SELECT * FROM customers")
+
+    results = customers.fecthall()
+
+    return results
+
 if __name__ == "__main__":
     create_customers_table()
     print("Customers table created successfully!")
